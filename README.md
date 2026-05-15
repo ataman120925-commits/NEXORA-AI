@@ -56,44 +56,7 @@
 
 ---
 
-## 🚀 Hızlı Başlangıç
 
-### Gereksinimler
-- Python 3.12+
-- Node.js 20+
-- (Opsiyonel) Docker & Docker Compose
-
-### 1. Backend
-
-```bash
-cd backend
-pip install -r app/requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-### 2. Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### 3. WhatsApp Service
-
-```bash
-cd whatsapp-service
-npm install
-npm start
-```
-
-### Docker ile (Tümü)
-
-```bash
-docker-compose up -d
-```
-
----
 
 ## 📂 Proje Yapısı
 

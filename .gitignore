@@ -1,0 +1,42 @@
+# NEXORA — .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.venv/
+*.db
+
+# Node
+node_modules/
+.next/
+out/
+.cache/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# WhatsApp Session
+whatsapp-service/auth_session/
+whatsapp-service/media/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+postgres_data/
+redis_data/

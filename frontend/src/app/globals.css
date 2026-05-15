@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nexora-primary: #8b5cf6;
+  --nexora-glow: rgba(139, 92, 246, 0.3);
+  --bg-main: #0f172a;
+  --text-main: #e2e8f0;
+}
+
+:root.light {
+  --bg-main: #f8fafc;
+  --text-main: #0f172a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #1e293b; }
+::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* Glass Card */
+@layer components {
+  .glass-card {
+    @apply bg-dark-800/50 backdrop-blur-xl border border-dark-700/50 rounded-2xl;
+  }
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-nexora-500/30 hover:shadow-lg hover:shadow-nexora-500/5;
+  }
+  .nexora-gradient {
+    @apply bg-gradient-to-r from-nexora-500 via-purple-500 to-indigo-500;
+  }
+  .nexora-glow {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15), 0 0 60px rgba(139, 92, 246, 0.05);
+  }
+  .stat-card {
+    @apply glass-card p-6 transition-all duration-300 hover:scale-[1.02] hover:border-nexora-500/30;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-dark-400 transition-all duration-200 hover:bg-dark-800/80 hover:text-white;
+  }
+  .sidebar-link-active {
+    @apply sidebar-link bg-nexora-500/10 text-nexora-400 border border-nexora-500/20;
+  }
+  .btn-primary {
+    @apply px-6 py-3 bg-nexora-600 text-white rounded-xl font-medium transition-all duration-200 hover:bg-nexora-500 hover:shadow-lg hover:shadow-nexora-500/25 active:scale-95;
+  }
+  .btn-secondary {
+    @apply px-6 py-3 bg-dark-700 text-dark-200 rounded-xl font-medium transition-all duration-200 hover:bg-dark-600 active:scale-95;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 bg-dark-800/80 border border-dark-700 rounded-xl text-white placeholder-dark-500 transition-all duration-200 focus:outline-none focus:border-nexora-500/50 focus:ring-2 focus:ring-nexora-500/20;
+  }
+  .badge {
+    @apply px-2.5 py-1 text-xs font-medium rounded-full;
+  }
+  .badge-success { @apply badge bg-emerald-500/15 text-emerald-400; }
+  .badge-warning { @apply badge bg-amber-500/15 text-amber-400; }
+  .badge-danger { @apply badge bg-red-500/15 text-red-400; }
+  .badge-info { @apply badge bg-sky-500/15 text-sky-400; }
+  .badge-purple { @apply badge bg-nexora-500/15 text-nexora-400; }
+}
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+  background: #1e293b;
+  border-radius: 1rem;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1, #8b5cf6);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
